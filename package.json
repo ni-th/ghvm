@@ -16,6 +16,7 @@
     "type": "git",
     "url": "git+https://github.com/ni-th/ghvm.git"
   },
+  "license": "MIT",
   "type": "module",
   "bin": {
     "ghvm": "bin/ghvm.js"

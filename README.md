@@ -173,3 +173,7 @@ npm test
 `npm link` makes the `ghvm` command run the code in your clone.
 
 The tests need `git` on PATH. They use temporary folders with their own `GIT_CONFIG_GLOBAL` and `GHVM_HOME`, so they never touch your real configuration. Test files run in parallel.
+
+## License
+
+[MIT](LICENSE)
