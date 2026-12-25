@@ -1,5 +1,5 @@
 {
-  "name": "ghvm",
+  "name": "@ni-th/ghvm",
   "version": "0.1.0",
   "description": "Switch between multiple GitHub accounts, the way nvm switches Node versions.",
   "keywords": [
@@ -25,6 +25,9 @@
     "bin",
     "src"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "node --test"
   },

@@ -16,7 +16,7 @@ You need:
 - Optional: the [GitHub CLI](https://cli.github.com) (`gh`) 2.40 or newer
 
 ```powershell
-npm install -g ghvm
+npm install -g @ni-th/ghvm
 ghvm --version
 ```
 
@@ -156,7 +156,7 @@ If `gh` is logged in to the profile's username, `ghvm use` also runs `gh auth sw
 ## Uninstalling
 
 1. Run `ghvm list`, then `ghvm remove <name>` for every profile. This also removes the block from your global Git config.
-2. Run `npm uninstall -g ghvm`.
+2. Run `npm uninstall -g @ni-th/ghvm`.
 3. Delete the `.ghvm` folder in your home folder. It contains the backups of your Git config, so check first that you do not need them.
 
 Your SSH keys stay in place. If ghvm is already gone, delete the lines from `# >>> ghvm >>>` to `# <<< ghvm <<<` in your global Git config by hand.
