@@ -2,8 +2,21 @@
   "name": "ghvm",
   "version": "0.1.0",
   "description": "Switch between multiple GitHub accounts, the way nvm switches Node versions.",
+  "keywords": [
+    "git",
+    "github",
+    "ssh",
+    "accounts",
+    "profiles",
+    "cli"
+  ],
+  "homepage": "https://github.com/ni-th/ghvm#readme",
+  "bugs": "https://github.com/ni-th/ghvm/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ni-th/ghvm.git"
+  },
   "type": "module",
-  "private": true,
   "bin": {
     "ghvm": "bin/ghvm.js"
   },

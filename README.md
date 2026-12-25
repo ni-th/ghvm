@@ -15,12 +15,12 @@ You need:
 - `ssh` and `ssh-keygen` (included in Windows 10/11, macOS and most Linux systems)
 - Optional: the [GitHub CLI](https://cli.github.com) (`gh`) 2.40 or newer
 
-In the folder that contains this README:
-
 ```powershell
-npm link
+npm install -g ghvm
 ghvm --version
 ```
+
+If you use nvm, global commands belong to one Node version. Install ghvm again after switching to another version.
 
 ## First-time setup: a personal and a work account
 
@@ -163,8 +163,13 @@ Your SSH keys stay in place. If ghvm is already gone, delete the lines from `# >
 
 ## Development
 
+In a clone of this repo:
+
 ```powershell
+npm link
 npm test
 ```
+
+`npm link` makes the `ghvm` command run the code in your clone.
 
 The tests need `git` on PATH. They use temporary folders with their own `GIT_CONFIG_GLOBAL` and `GHVM_HOME`, so they never touch your real configuration. Test files run in parallel.
