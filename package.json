@@ -1,0 +1,20 @@
+{
+  "name": "ghvm",
+  "version": "0.1.0",
+  "description": "Switch between multiple GitHub accounts, the way nvm switches Node versions.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "ghvm": "bin/ghvm.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.3"
+  }
+}
