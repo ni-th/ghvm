@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { createContext } from './context.js';
 import { GhvmError, UsageError } from './errors.js';
+import { loadState } from './store.js';
 import { add } from './commands/add.js';
 import { current } from './commands/current.js';
 import { fixRemote } from './commands/fix-remote.js';
@@ -28,6 +29,19 @@ Usage: ghvm <command>
   help                   Show this help
   --version              Show the version`;
 
+const WELCOME = `Welcome to ghvm! Switch between GitHub accounts with one command.
+
+Get started:
+  1. ghvm add personal      create a profile and SSH key
+  2. ghvm test personal     check that GitHub accepts the key
+  3. ghvm use personal      make it your default
+
+Have a work account too?
+  ghvm add work
+  ghvm link work <folder>   always use it inside that folder
+
+All commands: ghvm help`;
+
 const YES = { yes: { type: 'boolean', short: 'y' } };
 const TEXT = { type: 'string' };
 const ADD_FLAGS = { 'git-name': TEXT, email: TEXT, username: TEXT, key: TEXT };
@@ -47,6 +61,15 @@ const COMMANDS = new Map(Object.entries({
 
 function version() {
   return JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+}
+
+/** New users get a short guide; everyone else gets the help. */
+function intro() {
+  try {
+    return Object.keys(loadState(createContext()).profiles).length === 0 ? WELCOME : HELP;
+  } catch {
+    return HELP; // The help must work even when the saved data cannot be read.
+  }
 }
 
 function parse(command, args) {
@@ -72,7 +95,11 @@ function parse(command, args) {
 export async function main(argv) {
   try {
     const [name, ...args] = argv;
-    if (name === undefined || ['help', '--help', '-h'].includes(name)) {
+    if (name === undefined) {
+      console.log(intro());
+      return 0;
+    }
+    if (['help', '--help', '-h'].includes(name)) {
       console.log(HELP);
       return 0;
     }

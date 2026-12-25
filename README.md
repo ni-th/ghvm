@@ -17,8 +17,10 @@ You need:
 
 ```powershell
 npm install -g @ni-th/ghvm
-ghvm --version
+ghvm
 ```
+
+The first time, `ghvm` shows a short guide to get started. Once you have a profile, it shows the help.
 
 If you use nvm, global commands belong to one Node version. Install ghvm again after switching to another version.
 

@@ -55,6 +55,17 @@ test('remove needs confirmation, removes links, clears active and keeps the key'
   assert.doesNotMatch(box.readGlobal(), /ghvm/);
 });
 
+test('ghvm alone welcomes new users, then shows the help', (t) => {
+  const box = createSandbox(t);
+  assert.match(box.ok([]), /Welcome to ghvm[^]*ghvm add personal/);
+  assert.equal(fs.existsSync(box.ghvmHome), false, 'the welcome message creates no files');
+  assert.doesNotMatch(box.ok(['help']), /Welcome/);
+  box.add('work');
+  assert.equal(box.ok([]), box.ok(['help']));
+  fs.writeFileSync(path.join(box.ghvmHome, 'profiles.json'), 'not json');
+  assert.match(box.ok([]), /Usage: ghvm/);
+});
+
 test('help, version and usage errors', (t) => {
   const box = createSandbox(t);
   assert.match(box.ok(['help']), /fix-remote/);
