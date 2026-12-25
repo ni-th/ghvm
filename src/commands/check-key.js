@@ -24,6 +24,9 @@ export function test(ctx, [nameArg]) {
   // GitHub exits with 1 even on success, so only the greeting counts.
   const output = `${result.stdout}\n${result.stderr}`.trim();
   const greeted = parseGreeting(output);
+  if (!greeted && /Host key verification failed/i.test(output)) {
+    throw new GhvmError(`ssh does not trust GitHub's host key, so the key of "${name}" was not tried.\n${output}\nIf ssh asked whether to continue, run this again, compare the fingerprint with https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints and type the full word yes.`);
+  }
   if (!greeted) {
     throw new GhvmError(`GitHub did not accept the key of "${name}".\n${output || 'ssh gave no output.'}\nIs the public key added at https://github.com/settings/keys?`);
   }

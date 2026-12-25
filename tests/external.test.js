@@ -48,6 +48,7 @@ test('ghvm test reads the greeting and ignores the exit code', (t) => {
 
   assert.throws(() => testCommand(withOutput(1, hi('someone')).ctx, ['work']), /greeted "someone"/);
   assert.throws(() => testCommand(withOutput(0, 'Permission denied (publickey).').ctx, ['work']), /did not accept/);
+  assert.throws(() => testCommand(withOutput(255, 'Host key verification failed.').ctx, ['work']), /was not tried[^]*type the full word yes/);
 });
 
 test('gh is switched only when logged in to that username', (t) => {

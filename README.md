@@ -137,6 +137,8 @@ If `gh` is logged in to the profile's username, `ghvm use` also runs `gh auth sw
 
 **`ghvm test` says `Permission denied (publickey)`.** The public key is not on GitHub, or it is on another account.
 
+**`ghvm test` says `Host key verification failed`.** ssh asked whether to trust GitHub and did not get `yes`; pressing Enter counts as no. Run it again, compare the fingerprint with [GitHub's list](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) and type `yes`. If ssh warns that the host key has **changed**, do not continue until you know why.
+
 **`ghvm test` greets the wrong user.** Look for a `Host github.com` section with an `IdentityFile` in `~/.ssh/config`. ssh also offers those keys, and a key loaded in ssh-agent can be offered first. Remove that `IdentityFile` line.
 
 **`ghvm test` works but `git push` asks for the passphrase every time (Windows).** Git for Windows normally uses its own ssh, which cannot see the Windows ssh-agent. Run the Git installer again and choose "Use external OpenSSH", then load the key with `ssh-add`.
